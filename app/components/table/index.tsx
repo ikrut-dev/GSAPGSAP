@@ -11,7 +11,6 @@ export const Table = () => {
   const el = useRef<HTMLDivElement>(null);
   const [activeRows, setActiveRows] = useState<number[]>([]);
 
-  const q = gsap.utils.selector(el);
 
   const toggleDetails = (index: number) => {
     if (activeRows.includes(index)) {
@@ -22,12 +21,14 @@ export const Table = () => {
   };
 
   useEffect(() => {
+    const q = gsap.utils.selector(el);
     gsap.set(q(".divider"), { x: "-120%" });
     gsap.set(q("#overlay"), { x: "-120%" });
 
     gsap.set(q(".row > .col"), { opacity: 0, y: 40 });
 
-    gsap.to(q(".divider"), 3, {
+    gsap.to(q(".divider"), {
+      duration: 3,
       x: 0,
       delay: 1,
       ease: "power3.inOut",
@@ -36,7 +37,8 @@ export const Table = () => {
       },
     });
 
-    gsap.to(q("#overlay"), 3, {
+    gsap.to(q("#overlay"), {
+      duration: 3,
       x: 0,
       delay: 1,
       ease: "power3.inOut",
@@ -45,7 +47,8 @@ export const Table = () => {
       },
     });
 
-    gsap.to(q(".row > .col"), 2, {
+    gsap.to(q(".row > .col"), {
+      duration: 2,
       opacity: 100,
       y: 0,
       ease: "power3.inOut",

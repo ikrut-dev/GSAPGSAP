@@ -8,12 +8,13 @@ import "./page.css";
 
 export default function Home() {
   const el = useRef(null);
-  const q = gsap.utils.selector(el);
 
   useEffect(() => {
+    const q = gsap.utils.selector(el);
     gsap.set(q(".main-text"), { x: "-120%" });
 
-    gsap.to(q(".main-text"), 3, {
+    gsap.to(q(".main-text"), {
+      duration: 3,
       x: 0,
       ease: "power3.inOut",
       stagger: {
